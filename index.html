@@ -14,14 +14,14 @@
       padding: 0;
     }
 
-    /* Центральная полоса сайта шириной 800px с фоном березок */
-   .layout {
+  /* Убираем верхний padding у .layout, чтобы шапка встала вплотную к краям 800px */
+    .layout {
       width: 800px;
       min-height: 100vh;
       margin: 0 auto;
-      padding: 15px 20px 20px 20px;
+      padding: 0 20px 20px 20px;      /* Сверху 0, по бокам и снизу 20px */
       box-sizing: border-box;
-      background-image: url("bs.jpg");
+      background-image: url("bg.jpg");
       background-size: 800px auto;
       background-repeat: repeat-y;
       background-position: top center;
@@ -29,21 +29,22 @@
       flex-direction: column;
     }
 
-    /* Шапка с фракталом, которая наезжает нижними кольцами на рамку и заголовок */
+    /* Растягиваем шапку на все 800px (выходим за боковые отступы с помощью -20px) */
     .top-art {
-      width: 100%;
-      text-align: left;              /* Прижимаем влево, чтобы крупные кольца легли прямо на главное окно */
+      width: 800px;
+      margin-left: -20px;            /* Компенсируем левый padding контейнера */
+      margin-bottom: -95px;          /* Глубокий наезд нижних колец на окна и заголовок */
       position: relative;
-      z-index: 10;                   /* Поднимаем поверх рамок и текста */
-      margin-bottom: -85px;          /* Глубокий наезд вниз на бегущую строку и заголовок */
-      pointer-events: none;          /* Клики проходят сквозь прозрачные участки */
+      z-index: 10;
+      pointer-events: none;
     }
 
     .top-art img {
-      width: 680px;                  /* Ширина фрактала (накрывает главное окно и немного заходит к плееру) */
+      width: 800px;                  /* Ровно полная ширина твоей картинки */
+      max-height: none;              /* Снимаем старое сжатие по высоте */
       height: auto;
       display: block;
-
+    }
     /* Нижний ряд, который держит текстовое окно и плеер рядом */
     .columns {
       display: flex;
