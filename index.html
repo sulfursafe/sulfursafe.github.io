@@ -19,28 +19,30 @@
       width: 800px;
       min-height: 100vh;
       margin: 0 auto;
-      padding: 20px;
+      padding: 15px 20px 20px 20px;
       box-sizing: border-box;
       background-image: url("bs.jpg");
       background-size: 800px auto;
       background-repeat: repeat-y;
       background-position: top center;
       display: flex;
-      flex-direction: column;          /* Ставит картинку сверху, а окна — ниже */
-      gap: 20px;                       /* Отступ между верхней картинкой и нижними окнами */
+      flex-direction: column;
     }
 
-    /* Контейнер для верхнего PNG без фона */
+    /* Шапка с фракталом, которая наезжает нижними кольцами на рамку и заголовок */
     .top-art {
       width: 100%;
-      text-align: center;
+      text-align: left;              /* Прижимаем влево, чтобы крупные кольца легли прямо на главное окно */
+      position: relative;
+      z-index: 10;                   /* Поднимаем поверх рамок и текста */
+      margin-bottom: -85px;          /* Глубокий наезд вниз на бегущую строку и заголовок */
+      pointer-events: none;          /* Клики проходят сквозь прозрачные участки */
     }
 
     .top-art img {
-      max-width: 100%;
-      max-height: 260px;               /* Можете поменять высоту картинки под себя */
-      display: inline-block;
-    }
+      width: 680px;                  /* Ширина фрактала (накрывает главное окно и немного заходит к плееру) */
+      height: auto;
+      display: block;
 
     /* Нижний ряд, который держит текстовое окно и плеер рядом */
     .columns {
