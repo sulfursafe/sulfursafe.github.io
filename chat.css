@@ -15,3 +15,15 @@ body {
   color: #fefae0 !important;
   border: 1px solid #fefae0 !important;
 }
+/* Перекрашиваем фиолетовую шапку чата */
+#top_banner, .banner, header, #header {
+  background: #fefae0 !important;
+  background-color: #fefae0 !important;
+  color: #000000 !important;
+  border-bottom: 1px dashed #000000 !important;
+}
+
+/* Делаем текст и иконки внутри шапки черными, чтобы читались на бежевом */
+#top_banner *, .banner *, header *, #header * {
+  color: #000000 !important;
+}
