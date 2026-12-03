@@ -70,51 +70,220 @@
       border: 1px dashed #fefae0;
     }
 
-    /* Правый узкий и вытянутый плеер */
-    .retro-player {
+     /* === ОБЪЕМНЫЙ 3D WINAMP ПЛЕЕР === */
+    .winamp-window {
       width: 210px;
-      min-height: 360px;
-      background-color: #000000;
-      border: 3px double #fefae0;
-      padding: 10px;
+      background-color: #1f1e1b;
+      border-top: 2px solid #fefae0;
+      border-left: 2px solid #fefae0;
+      border-right: 2px solid #4a473e;
+      border-bottom: 2px solid #4a473e;
+      padding: 4px;
       box-sizing: border-box;
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
+      font-family: "Courier New", Courier, monospace;
+      user-select: none;
     }
 
-    .player-header {
-      background-color: #fefae0;
+    /* Шапка окна с 3D-кнопками */
+    .winamp-titlebar {
+      background: linear-gradient(90deg, #fefae0, #7a7462);
       color: #000000;
       font-weight: bold;
-      padding: 4px;
-      margin-bottom: 10px;
-      font-size: 11px;
-      text-align: left;
+      font-size: 10px;
+      padding: 2px 4px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 5px;
+    }
+
+    .winamp-win-btns span {
+      display: inline-block;
+      background-color: #d6d0b8;
+      border-top: 1px solid #ffffff;
+      border-left: 1px solid #ffffff;
+      border-right: 1px solid #000000;
+      border-bottom: 1px solid #000000;
+      width: 11px;
+      height: 11px;
+      line-height: 10px;
+      text-align: center;
+      font-size: 9px;
+      margin-left: 2px;
+    }
+
+    /* Углубленная 3D-рамка для обложки */
+    .winamp-cover-frame {
+      border-top: 2px solid #000000;
+      border-left: 2px solid #000000;
+      border-right: 2px solid #7a7462;
+      border-bottom: 2px solid #7a7462;
+      padding: 2px;
+      background-color: #000000;
+      margin-bottom: 6px;
     }
 
     .album-cover {
       width: 100%;
       aspect-ratio: 1 / 1;
       object-fit: cover;
-      border: 1px solid #fefae0;
-      margin-bottom: 10px;
+      display: block;
     }
 
-    .track-info {
-      font-size: 11px;
-      margin-bottom: 10px;
+    /* Вдавленный ЖК-дисплей со временем и эквалайзером */
+    .winamp-screen {
+      background-color: #000000;
+      border-top: 2px solid #000000;
+      border-left: 2px solid #000000;
+      border-right: 2px solid #7a7462;
+      border-bottom: 2px solid #7a7462;
+      padding: 6px;
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+
+    .winamp-timer {
+      font-size: 20px;
+      font-weight: bold;
       color: #fefae0;
-      border-top: 1px dashed #fefae0;
-      border-bottom: 1px dashed #fefae0;
-      padding: 6px 0;
+      text-shadow: 0 0 5px rgba(254, 250, 224, 0.7);
+      letter-spacing: 1px;
     }
 
-    audio {
-      width: 100%;
-      height: 30px;
-      filter: invert(95%) sepia(15%) saturate(300%) hue-rotate(10deg);
+    /* Живой эквалайзер */
+    .equalizer {
+      display: flex;
+      gap: 2px;
+      height: 22px;
+      align-items: flex-end;
+    }
+
+    .eq-bar {
+      width: 4px;
+      height: 3px;
+      background-color: #fefae0;
+    }
+
+    .playing .eq-bar:nth-child(1) { animation: eq 0.5s infinite alternate; }
+    .playing .eq-bar:nth-child(2) { animation: eq 0.3s infinite alternate 0.1s; }
+    .playing .eq-bar:nth-child(3) { animation: eq 0.6s infinite alternate 0.2s; }
+    .playing .eq-bar:nth-child(4) { animation: eq 0.4s infinite alternate 0.05s; }
+    .playing .eq-bar:nth-child(5) { animation: eq 0.55s infinite alternate 0.15s; }
+    .playing .eq-bar:nth-child(6) { animation: eq 0.35s infinite alternate 0.25s; }
+    .playing .eq-bar:nth-child(7) { animation: eq 0.45s infinite alternate; }
+
+    @keyframes eq {
+      0% { height: 3px; }
+      100% { height: 22px; }
+    }
+
+    /* Бегущая строка трека в вдавленной рамке */
+    .winamp-marquee {
+      background-color: #000000;
+      border-top: 1px solid #000000;
+      border-left: 1px solid #000000;
+      border-right: 1px solid #7a7462;
+      border-bottom: 1px solid #7a7462;
+      color: #fefae0;
+      font-size: 11px;
+      padding: 2px 4px;
+      margin-bottom: 6px;
+    }
+
+    /* Битрейт и громкость */
+    .winamp-specs {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 10px;
+      margin-bottom: 6px;
+    }
+
+    .spec-badge {
+      background-color: #000000;
+      border: 1px inset #7a7462;
+      padding: 1px 4px;
+      color: #fefae0;
+    }
+
+    /* Объемные ползунки перемотки и громкости */
+    input[type="range"] {
+      -webkit-appearance: none;
+      background: #000000;
+      border-top: 1px solid #000000;
+      border-left: 1px solid #000000;
+      border-right: 1px solid #7a7462;
+      border-bottom: 1px solid #7a7462;
+      height: 7px;
+      cursor: pointer;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 11px;
+      height: 14px;
+      background: linear-gradient(180deg, #fefae0, #9e9780);
+      border-top: 1px solid #ffffff;
+      border-left: 1px solid #ffffff;
+      border-right: 1px solid #000000;
+      border-bottom: 1px solid #000000;
+    }
+
+    .seek-slider { width: 100%; margin-bottom: 8px; }
+    .vol-slider { width: 70px; }
+
+    /* Выпуклые 3D-кнопки управления (как в Windows 98 / Winamp) */
+    .winamp-controls {
+      display: flex;
+      justify-content: space-between;
+      gap: 3px;
+      margin-bottom: 6px;
+    }
+    .w-btn {
+      flex: 1;
+      background: linear-gradient(180deg, #45423b, #262420);
+      color: #fefae0;
+      border-top: 2px solid #fefae0;
+      border-left: 2px solid #fefae0;
+      border-right: 2px solid #000000;
+      border-bottom: 2px solid #000000;
+      box-shadow: inset -1px -1px 0px #5c584c;
+      font-family: "Courier New", monospace;
+      font-size: 11px;
+      font-weight: bold;
+      padding: 5px 0;
+      cursor: pointer;
+    }
+    /* Эффект реального продавливания кнопки при нажатии */
+    .w-btn:active {
+      background: #1f1e1b;
+      border-top: 2px solid #000000;
+      border-left: 2px solid #000000;
+      border-right: 2px solid #fefae0;
+      border-bottom: 2px solid #fefae0;
+      box-shadow: none;
+      padding-top: 6px;
+      padding-bottom: 4px;
+    }
+    /* Нижнее окно плейлиста */
+    .winamp-playlist {
+      background-color: #000000;
+      border-top: 2px solid #000000;
+      border-left: 2px solid #000000;
+      border-right: 2px solid #7a7462;
+      border-bottom: 2px solid #7a7462;
+      padding: 5px;
+      text-align: left;
+      font-size: 10px;
+      line-height: 1.5;
+    }
+    .pl-active {
+      background-color: #fefae0;
+      color: #000000;
+      padding: 0 3px;
+      font-weight: bold;
     }
   </style>
 </head>
@@ -151,27 +320,75 @@
         <p><small>Made with HTML &lt;3</small></p>
       </div>
 
-      <!-- Ваш текущий плеер без изменений -->
-      <div class="retro-player">
-        <div>
-          <div class="player-header">♫ WINAMP 2.95</div>
-          <img src="ac.jpg" alt="Обложка" class="album-cover">
-          <marquee scrollamount="3" style="margin-bottom: 8px; font-size: 11px;">
-            01. Fillfreque - unkown (128 kbps)
-          </marquee>
-          <div class="track-info">
-            <b>Формат:</b> M4A Stereo<br>
-            <b>Статус:</b> в эфире'
+     <!-- Правый 3D Winamp плеер -->
+      <div class="winamp-window" id="playerBox">
+        <div class="winamp-titlebar">
+          <span>WINAMP 2.95</span>
+          <div class="winamp-win-btns"><span>_</span><span>□</span><span>×</span></div>
+        </div>
+        <div class="winamp-cover-frame">
+          <img src="cover.jpg" alt="Обложка" class="album-cover">
+        </div>
+        <div class="winamp-screen">
+          <div class="winamp-timer" id="timer">00:00</div>
+          <div class="equalizer">
+            <div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div>
+            <div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div>
+            <div class="eq-bar"></div>
           </div>
         </div>
-
-        <audio controls loop>
+        <marquee class="winamp-marquee" scrollamount="3">1. Fillfreque - unknown (128 kbps) ***</marquee>
+        <div class="winamp-specs">
+          <div><span class="spec-badge">128</span> kbps <span class="spec-badge">44</span> kHz</div>
+          <div>VOL <input type="range" class="vol-slider" id="volSlider" min="0" max="1" step="0.05" value="0.8"></div>
+        </div>
+        <input type="range" class="seek-slider" id="seekSlider" min="0" max="100" value="0">
+        <div class="winamp-controls">
+          <button class="w-btn" onclick="restartAudio()" title="В начало">|&lt;</button>
+          <button class="w-btn" onclick="playAudio()" title="Играть">▶</button>
+          <button class="w-btn" onclick="pauseAudio()" title="Пауза">||</button>
+          <button class="w-btn" onclick="stopAudio()" title="Стоп">■</button>
+        </div>
+        <div class="winamp-playlist">
+          <div style="border-bottom: 1px dashed #7a7462; margin-bottom: 3px;">WINAMP PLAYLIST</div>
+          <div class="pl-active">1. Fillfreque - unknown</div>
+          <div style="color: #8a836d;">2. [пустой слот]</div>
+          <div style="color: #8a836d;">3. [пустой слот]</div>
+        </div>
+        <audio id="myAudio" loop>
           <source src="Fillfreque.m4a" type="audio/mp4">
         </audio>
       </div>
-
     </div>
-
   </div>
+   <script>
+    const audio = document.getElementById("myAudio");
+    const playerBox = document.getElementById("playerBox");
+    const timer = document.getElementById("timer");
+    const seekSlider = document.getElementById("seekSlider");
+    const volSlider = document.getElementById("volSlider");
+
+    audio.volume = 0.8;
+
+    function playAudio() { audio.play(); playerBox.classList.add("playing"); }
+    function pauseAudio() { audio.pause(); playerBox.classList.remove("playing"); }
+    function stopAudio() { audio.pause(); audio.currentTime = 0; playerBox.classList.remove("playing"); }
+    function restartAudio() { audio.currentTime = 0; playAudio(); }
+
+    audio.addEventListener("timeupdate", () => {
+      if (audio.duration) {
+        seekSlider.value = (audio.currentTime / audio.duration) * 100;
+        let mins = Math.floor(audio.currentTime / 60);
+        let secs = Math.floor(audio.currentTime % 60);
+        timer.textContent = (mins < 10 ? "0" : "") + mins + ":" + (secs < 10 ? "0" : "") + secs;
+      }
+    });
+
+    seekSlider.addEventListener("input", () => {
+      if (audio.duration) audio.currentTime = (seekSlider.value / 100) * audio.duration;
+    });
+
+    volSlider.addEventListener("input", () => { audio.volume = volSlider.value; });
+  </script>
 </body>
 </html>
