@@ -32,6 +32,28 @@
       padding: 5px;
       border: 1px dashed #fefae0;
     }
+    .retro-player {
+      width: 320px;
+      margin: 20px auto;
+      background-color: #000000;       /* Глубокий черный корпус плеера */
+      border: 2px outset #fefae0;      /* Объемная бежевая рамка в духе 2000-х */
+      padding: 8px;
+      text-align: left;
+      color: #fefae0;
+    }
+    .player-header {
+      background-color: #fefae0;       /* Бежевая шапка окна */
+      color: #000000;                  /* Черный текст в шапке */
+      font-weight: bold;
+      padding: 3px 6px;
+      margin-bottom: 6px;
+      font-size: 11px;
+    }
+    audio {
+      width: 100%;
+      height: 28px;
+      filter: invert(95%) sepia(15%) saturate(300%) hue-rotate(10deg); /* Делает сам плеер черным с теплым бежевым оттенком */
+    }
   </style>
 </head>
 <body>
@@ -39,6 +61,15 @@
     <marquee> эмээээ..э.э  Сайт в разработке... </marquee>
     <h1> кхм кхм кх @sulfursafe</h1>
     <p> мяуи.</p>
+     <div class="retro-player">
+      <div class="player-header">♫ WINAMP 2.95 // сейчас играет:</div>
+      <marquee scrollamount="3" style="margin-bottom: 6px; font-size: 12px;">
+        01. Fillfreque - unkown (128 kbps)
+      </marquee>
+      <audio controls loop>
+        <source src="Fillfreque.m4a" type="audio/mp4">
+      </audio>
+    </div>
     <hr color="#efe6dc">
     <p><small>Made with HTML &lt;3</small></p>
   </div>
