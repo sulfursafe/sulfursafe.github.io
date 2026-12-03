@@ -288,6 +288,58 @@
       padding: 0 3px;
       font-weight: bold;
     }
+    /* === ВСТУПИТЕЛЬНЫЙ БЛОК И ВИНТАЖНЫЙ ВИДЕОПЛЕЕР === */
+    .intro-section {
+      width: 100%;
+      position: relative;
+      margin-top: 0;
+      margin-bottom: 45px;             /* Отступ снизу перед колонками с чатом и плеером */
+      z-index: 5;
+    }
+
+    /* Широкое полупрозрачное окно вступления на всю ширину */
+    .intro-box {
+      width: 100%;
+      min-height: 260px;
+      border: 3px double #fefae0;
+      background-color: rgba(0, 0, 0, 0.75);
+      padding: 20px 20px 65px 20px;    /* Отступ снизу под видеоплеер */
+      box-sizing: border-box;
+      text-align: center;
+    }
+
+    /* Винтажный видеоплеер, наложенный на левый нижний угол */
+    .video-window {
+      width: 270px;
+      position: absolute;
+      bottom: -25px;                   /* Выступает вниз за рамку */
+      left: -10px;                     /* Слегка накладывается на левый край рамки */
+      z-index: 15;
+      background-color: #1f1e1b;
+      border-top: 2px solid #fefae0;
+      border-left: 2px solid #fefae0;
+      border-right: 2px solid #4a473e;
+      border-bottom: 2px solid #4a473e;
+      padding: 4px;
+      box-sizing: border-box;
+      font-family: "Courier New", Courier, monospace;
+    }
+
+    .video-screen {
+      border-top: 2px solid #000000;
+      border-left: 2px solid #000000;
+      border-right: 2px solid #7a7462;
+      border-bottom: 2px solid #7a7462;
+      background-color: #000000;
+      margin-bottom: 4px;
+    }
+
+    .video-screen video {
+      width: 100%;
+      max-height: 160px;
+      display: block;
+      object-fit: cover;
+    }
   </style>
 </head>
 <body>
@@ -297,6 +349,33 @@
     <!-- Верхний блок для картинки без фона (PNG / GIF) -->
     <div class="top-art">
       <img src="header.png" alt="Шапка сайта">
+    </div>
+     <!-- 2. ШИРОКОЕ ОКНО ВСТУПЛЕНИЯ И ВИДЕОПЛЕЕР -->
+    <div class="intro-section">
+      
+      <div class="intro-box">
+        <marquee>.</marquee>
+        <h2>// ВСТУПЛЕНИЕ</h2>
+        <p>.</p>
+      </div>
+
+      <div class="video-window">
+        <div class="winamp-titlebar">
+          <span>VIDEO.AVI // PLAYER</span>
+          <div class="winamp-win-btns"><span>_</span><span>□</span><span>×</span></div>
+        </div>
+        <div class="video-screen">
+          <video id="myVideo" loop playsinline>
+            <source src="video.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="winamp-controls" style="margin-bottom: 0;">
+          <button class="w-btn" onclick="playVid()" title="Пуск">▶ PLAY</button>
+          <button class="w-btn" onclick="pauseVid()" title="Пауза">|| PAUSE</button>
+          <button class="w-btn" onclick="muteVid()" title="Звук">MUTE</button>
+        </div>
+      </div>
+
     </div>
 
     <!-- Нижний ряд: полупрозрачный текст слева, ваш текущий плеер справа -->
@@ -392,6 +471,10 @@
     });
 
     volSlider.addEventListener("input", () => { audio.volume = volSlider.value; });
+       const vid = document.getElementById("myVideo");
+    function playVid() { vid.play(); }
+    function pauseVid() { vid.pause(); }
+    function muteVid() { vid.muted = !vid.muted; }
   </script>
 </body>
 </html>
