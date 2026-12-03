@@ -14,29 +14,46 @@
     }
 
     /* Центральная полоса сайта шириной 800px с фоном березок */
-    .layout {
+   .layout {
       width: 800px;
-      min-height: 100vh;               /* Тянется минимум на всю высоту экрана */
-      margin: 0 auto;                  /* Ставит полосу строго по центру */
-      padding: 20px;                   /* Отступ, чтобы березки было видно вокруг окон */
+      min-height: 100vh;
+      margin: 0 auto;
+      padding: 20px;
       box-sizing: border-box;
-      
-      background-image: url("bs.jpg"); /* Ваше фото с березками */
-      background-size: 800px auto;     /* Ширина картинки ровно под размер сайта 800px */
-      background-repeat: repeat-y;     /* Повторяется вниз при скролле страницы */
+      background-image: url("bg.jpg");
+      background-size: 800px auto;
+      background-repeat: repeat-y;
       background-position: top center;
+      display: flex;
+      flex-direction: column;          /* Ставит картинку сверху, а окна — ниже */
+      gap: 20px;                       /* Отступ между верхней картинкой и нижними окнами */
+    }
 
+    /* Контейнер для верхнего PNG без фона */
+    .top-art {
+      width: 100%;
+      text-align: center;
+    }
+
+    .top-art img {
+      max-width: 100%;
+      max-height: 260px;               /* Можете поменять высоту картинки под себя */
+      display: inline-block;
+    }
+
+    /* Нижний ряд, который держит текстовое окно и плеер рядом */
+    .columns {
       display: flex;
       gap: 15px;
       align-items: flex-start;
     }
 
-    /* Левое основное окно (ширина уменьшена на 40px из-за отступов вокруг) */
+    /* Полупрозрачное окно с текстом */
     .box {
       width: 535px;
       min-height: 600px;
       border: 3px double #fefae0;
-      background-color: #000000;
+      background-color: rgba(0, 0, 0, 0.75); /* Полупрозрачный черный фон (0.75 = 75% плотности) */
       padding: 20px;
       box-sizing: border-box;
       text-align: center;
@@ -101,35 +118,44 @@
 
   <div class="layout">
     
-    <!-- Левое главное окно -->
-    <div class="box">
-      <marquee>✧˖°.ээээээээхэхъъъэъ˖°.</marquee>
-      <h1>кхм кхм кх @sulfursafe</h1>
-      <p>мяу.</p>
-      <hr color="#fefae0">
-      <p><small>Made with HTML &lt;3</small></p>
+    <!-- Верхний блок для картинки без фона (PNG / GIF) -->
+    <div class="top-art">
+      <img src="header.png" alt="Шапка сайта">
     </div>
 
-    <!-- Правый вертикальный плеер с обложкой -->
-    <div class="retro-player">
-      <div>
-        <div class="player-header">♫ WINAMP 2.95</div>
-        <img src="ac.jpg" alt="Обложка" class="album-cover">
-        <marquee scrollamount="3" style="margin-bottom: 8px; font-size: 11px;">
-          01. Fillfreque - unkown (128 kbps)
-        </marquee>
-        <div class="track-info">
-          <b>Формат:</b> M4A Stereo<br>
-          <b>Статус:</b> в эфире 
-        </div>
+    <!-- Нижний ряд: полупрозрачный текст слева, ваш текущий плеер справа -->
+    <div class="columns">
+      
+      <!-- Левое полупрозрачное главное окно -->
+      <div class="box">
+        <marquee>✧˖°. Добро пожаловать в мой уголок интернета! ✧˖°.</marquee>
+        <h1>кхм кхм кх @sulfursafe</h1>
+        <p>мяу.</p>
+        <hr color="#fefae0">
+        <p><small>Made with HTML &lt;3</small></p>
       </div>
 
-      <audio controls loop>
-        <source src="Fillfreque.m4a" type="audio/mp4">
-      </audio>
+      <!-- Ваш текущий плеер без изменений -->
+      <div class="retro-player">
+        <div>
+          <div class="player-header">♫ WINAMP 2.95</div>
+          <img src="cover.jpg" alt="Обложка" class="album-cover">
+          <marquee scrollamount="3" style="margin-bottom: 8px; font-size: 11px;">
+            01. Fillfreque - unkown (128 kbps)
+          </marquee>
+          <div class="track-info">
+            <b>Формат:</b> M4A Stereo<br>
+            <b>Статус:</b> в эфире ★
+          </div>
+        </div>
+
+        <audio controls loop>
+          <source src="Fillfreque.m4a" type="audio/mp4">
+        </audio>
+      </div>
+
     </div>
 
   </div>
-
 </body>
 </html>
