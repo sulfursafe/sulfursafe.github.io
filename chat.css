@@ -1,56 +1,57 @@
+/* 1. Отключаем скрипт Chattable, который сжимает поле ввода в 1 строчку */
+:root {
+  --advanced-layout: true;
+}
 css
 body {
   background-color: #000000 !important;
   color: #fefae0 !important;
   font-family: "Courier New", monospace !important;
-}
-.msgWrapper, .sent, .recieved {
-  background-color: #141414 !important;
-  color: #fefae0 !important;
-  border: 1px dashed #fefae0 !important;
-  border-radius: 0px !important;
-}
-* Удобное многострочное поле ввода с прокруткой */
-#input {
-  background-color: #000000 !important;
-  color: #fefae0 !important;
-  border: 1px solid #fefae0 !important;
-  min-height: 48px !important;        /* Увеличиваем высоту поля в 2 раза */
-  max-height: 110px !important;       /* Поле сможет расти до 110px при длинном тексте */
-  padding: 6px !important;
-  box-sizing: border-box !important;
-  white-space: pre-wrap !important;   /* Разрешаем перенос текста на новую строку */
-  word-break: break-word !important;  /* Переносим длинные слова и ссылки */
-  overflow-y: auto !important;        /* Добавляем вертикальный скролл, если текст очень большой */
-}
-
-/* Чтобы длинные сообщения в ленте тоже красиво переносились и не обрезались */
-.msgBody {
-  white-space: pre-wrap !important;
-  word-break: break-word !important;
-}
-/* Перекрашиваем фиолетовую шапку чата */
-#top_banner, .banner, header, #header {
-  background: #fefae0 !important;
-  background-color: #fefae0 !important;
-  color: #000000 !important;
-  border-bottom: 1px dashed #000000 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  height: 100vh !important;
+  display: flex !important;
+  flex-direction: column !important;
 }
 
 /* Полностью скрываем верхнюю шапку чата */
 #top_banner, .banner, header, #header {
   display: none !important;
 }
-/* Растягиваем всплывающее окно редактирования сообщения и все поля ввода внутри */
-#editModal, .modal, [id*="edit"], [class*="edit"], form, input[type="text"], textarea {
-  max-width: 95% !important;
-  width: 95% !important;
+
+/* 2. Лента сообщений занимает всё место сверху, оставляя 85px снизу под поле ввода */
+#background {
+  height: calc(100vh - 85px) !important;
+  overflow-y: auto !important;
+  background-color: #000000 !important;
+}
+
+.msgWrapper, .sent, .received, .recieved {
+  background-color: #141414 !important;
+  color: #fefae0 !important;
+  border: 1px dashed #fefae0 !important;
+  border-radius: 0px !important;
+}
+
+.msgBody {
+  white-space: pre-wrap !important;
+  word-break: break-word !important;
+}
+
+/* 3. Большое многострочное поле ввода для длинных текстов и редактирования */
+#input {
+  height: 75px !important;
+  min-height: 75px !important;
+  max-height: 75px !important;
+  width: 100% !important;
   box-sizing: border-box !important;
   background-color: #000000 !important;
   color: #fefae0 !important;
   border: 1px solid #fefae0 !important;
-  font-family: "Courier New", monospace !important;
+  border-radius: 0px !important;
+  padding: 6px 32px 6px 6px !important;
   white-space: pre-wrap !important;
   word-break: break-word !important;
-  overflow-x: auto !important;
+  overflow-y: auto !important;
+  display: block !important;
 }
