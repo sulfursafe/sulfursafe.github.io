@@ -1,0 +1,17 @@
+css
+body {
+  background-color: #000000 !important;
+  color: #fefae0 !important;
+  font-family: "Courier New", monospace !important;
+}
+.msgWrapper, .sent, .recieved {
+  background-color: #141414 !important;
+  color: #fefae0 !important;
+  border: 1px dashed #fefae0 !important;
+  border-radius: 0px !important;
+}
+#input {
+  background-color: #000000 !important;
+  color: #fefae0 !important;
+  border: 1px solid #fefae0 !important;
+}
