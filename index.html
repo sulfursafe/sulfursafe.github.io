@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <title>sulfursafe2007</title>
+  <script src="https://iframe.chat/scripts/main.min.js"></script>
   <style>
     body {
       background-color: #000000;       /* Сплошной черный фон по краям всего экрана */
@@ -131,6 +132,18 @@
         <marquee> °˖°.</marquee>
         <h1>кхм кхм кх @sulfursafe</h1>
         <p>мяу.</p>
+        <!-- Мини-стенка / гостевая книга Chattable -->
+        <div style="margin: 15px 0; border: 1px dashed #fefae0; padding: 5px; background-color: #000000;">
+          <div style="font-size: 11px; text-align: left; margin-bottom: 4px; color: #fefae0;">
+            ✎ Моя стена / Гостевая книга:
+          </div>
+          <iframe src="https://iframe.chat/embed?chat=16057649" id="chattable" frameborder="none" style="width: 100%; height: 320px;"></iframe>
+          <script>
+            chattable.initialize({
+              stylesheet : "chat.css"
+            });
+          </script>
+        </div>
         <hr color="#fefae0">
         <p><small>Made with HTML &lt;3</small></p>
       </div>
