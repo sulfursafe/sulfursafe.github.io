@@ -10,10 +10,24 @@ body {
   border: 1px dashed #fefae0 !important;
   border-radius: 0px !important;
 }
+* Удобное многострочное поле ввода с прокруткой */
 #input {
   background-color: #000000 !important;
   color: #fefae0 !important;
   border: 1px solid #fefae0 !important;
+  min-height: 48px !important;        /* Увеличиваем высоту поля в 2 раза */
+  max-height: 110px !important;       /* Поле сможет расти до 110px при длинном тексте */
+  padding: 6px !important;
+  box-sizing: border-box !important;
+  white-space: pre-wrap !important;   /* Разрешаем перенос текста на новую строку */
+  word-break: break-word !important;  /* Переносим длинные слова и ссылки */
+  overflow-y: auto !important;        /* Добавляем вертикальный скролл, если текст очень большой */
+}
+
+/* Чтобы длинные сообщения в ленте тоже красиво переносились и не обрезались */
+.msgBody {
+  white-space: pre-wrap !important;
+  word-break: break-word !important;
 }
 /* Перекрашиваем фиолетовую шапку чата */
 #top_banner, .banner, header, #header {
