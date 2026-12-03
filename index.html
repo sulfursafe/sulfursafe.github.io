@@ -354,8 +354,8 @@
     <div class="intro-section">
       
       <div class="intro-box">
-        <marquee>.</marquee>
-        <h2>// ВСТУПЛЕНИЕ</h2>
+        <marquee>safe for a moment now, safe for eternety after</marquee>
+        <h2>[°°a_web-junk_nest°]</h2>
         <p>.</p>
       </div>
 
@@ -369,10 +369,16 @@
             <source src="video.mp4" type="video/mp4">
           </video>
         </div>
-        <div class="winamp-controls" style="margin-bottom: 0;">
-          <button class="w-btn" onclick="playVid()" title="Пуск">▶ PLAY</button>
-          <button class="w-btn" onclick="pauseVid()" title="Пауза">|| PAUSE</button>
-          <button class="w-btn" onclick="muteVid()" title="Звук">MUTE</button>
+        <!-- Полоса перемотки видео -->
+        <input type="range" class="seek-slider" id="vidSeek" min="0" max="100" value="0" style="margin-bottom: 5px;">
+        
+        <!-- Кнопки управления и ползунок громкости -->
+        <div class="winamp-controls" style="margin-bottom: 0; align-items: center;">
+          <button class="w-btn" onclick="playVid()" title="Пуск">▶</button>
+          <button class="w-btn" onclick="pauseVid()" title="Пауза">||</button>
+          <button class="w-btn" onclick="muteVid()" title="Выкл/вкл звук">MUTE</button>
+          <span style="font-size: 9px; margin-left: 3px;">VOL</span>
+          <input type="range" class="vol-slider" id="vidVol" min="0" max="1" step="0.05" value="0.8" style="width: 48px;">
         </div>
       </div>
 
@@ -384,7 +390,7 @@
       <!-- Левое полупрозрачное главное окно -->
       <div class="box">
         <marquee> °˖°   .</marquee>
-        <h1>[°°a_web-junk_nest°]</h1>
+        <h1>colloquium</h1>
         <p>мяу.</p>
         <!-- Мини-стенка / гостевая книга Chattable -->
         <div style="margin: 15px 0; border: 1px dashed #fefae0; padding: 5px; background-color: #000000;">
@@ -470,11 +476,25 @@
       if (audio.duration) audio.currentTime = (seekSlider.value / 100) * audio.duration;
     });
 
-    volSlider.addEventListener("input", () => { audio.volume = volSlider.value; });
-       const vid = document.getElementById("myVideo");
+  const vid = document.getElementById("myVideo");
+    const vidSeek = document.getElementById("vidSeek");
+    const vidVol = document.getElementById("vidVol");
+
+    vid.volume = 0.8;
+
     function playVid() { vid.play(); }
     function pauseVid() { vid.pause(); }
     function muteVid() { vid.muted = !vid.muted; }
+
+    vid.addEventListener("timeupdate", () => {
+      if (vid.duration) vidSeek.value = (vid.currentTime / vid.duration) * 100;
+    });
+
+    vidSeek.addEventListener("input", () => {
+      if (vid.duration) vid.currentTime = (vidSeek.value / 100) * vid.duration;
+    });
+
+    vidVol.addEventListener("input", () => { vid.volume = vidVol.value; });
   </script>
 </body>
 </html>
