@@ -2,76 +2,134 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
-  <title> sulfursafe2007 </title>
+  <title>sulfursafe2007</title>
   <style>
     body {
-      background-color: #000000;       /* Сплошной черный фон по краям экрана */
+      background-color: #000000;       /* Сплошной черный фон по краям всего экрана */
       color: #fefae0;
       font-family: "Tahoma", "Verdana", sans-serif;
       font-size: 13px;
-      text-align: center;
       margin: 0;
-      padding: 20px 0;
+      padding: 0;
     }
-    /* Главное окно сайта шириной под старый монитор, внутри которого лежит фото */
-    .box {
+
+    /* Центральная полоса сайта шириной 800px с фоном березок */
+    .layout {
       width: 800px;
-      min-height: 1200px;
-      margin: 0 auto;
+      min-height: 100vh;               /* Тянется минимум на всю высоту экрана */
+      margin: 0 auto;                  /* Ставит полосу строго по центру */
+      padding: 20px;                   /* Отступ, чтобы березки было видно вокруг окон */
+      box-sizing: border-box;
+      
+      background-image: url("bs.jpg"); /* Ваше фото с березками */
+      background-size: 800px auto;     /* Ширина картинки ровно под размер сайта 800px */
+      background-repeat: repeat-y;     /* Повторяется вниз при скролле страницы */
+      background-position: top center;
+
+      display: flex;
+      gap: 15px;
+      align-items: flex-start;
+    }
+
+    /* Левое основное окно (ширина уменьшена на 40px из-за отступов вокруг) */
+    .box {
+      width: 535px;
+      min-height: 600px;
       border: 3px double #fefae0;
-      background-image: url("bs.jpg"); /* Ваше фото (замените имя файла, если другое) */
-      background-size: 100% auto;      /* Фото ровно по ширине окна 760px */
-      background-repeat: repeat;
-      background-attachment: scroll;
-      background-color: #000000;       /* Ваш родной оливковый цвет под фото */
+      background-color: #000000;
       padding: 20px;
       box-sizing: border-box;
+      text-align: center;
     }
+
     marquee {
-      background-color: #000000;       /* Оливковая подложка для бегущей строки */
+      background-color: #000000;
+      color: #fefae0;
       padding: 5px;
       border: 1px dashed #fefae0;
     }
+
+    /* Правый узкий и вытянутый плеер */
     .retro-player {
-      width: 320px;
-      margin: 20px auto;
-      background-color: #000000;       /* Глубокий черный корпус плеера */
-      border: 2px outset #fefae0;      /* Объемная бежевая рамка в духе 2000-х */
-      padding: 8px;
-      text-align: left;
-      color: #fefae0;
+      width: 210px;
+      min-height: 360px;
+      background-color: #000000;
+      border: 3px double #fefae0;
+      padding: 10px;
+      box-sizing: border-box;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
     }
+
     .player-header {
-      background-color: #fefae0;       /* Бежевая шапка окна */
-      color: #000000;                  /* Черный текст в шапке */
+      background-color: #fefae0;
+      color: #000000;
       font-weight: bold;
-      padding: 3px 6px;
-      margin-bottom: 6px;
+      padding: 4px;
+      margin-bottom: 10px;
       font-size: 11px;
+      text-align: left;
     }
+
+    .album-cover {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      border: 1px solid #fefae0;
+      margin-bottom: 10px;
+    }
+
+    .track-info {
+      font-size: 11px;
+      margin-bottom: 10px;
+      color: #fefae0;
+      border-top: 1px dashed #fefae0;
+      border-bottom: 1px dashed #fefae0;
+      padding: 6px 0;
+    }
+
     audio {
       width: 100%;
-      height: 28px;
-      filter: invert(95%) sepia(15%) saturate(300%) hue-rotate(10deg); /* Делает сам плеер черным с теплым бежевым оттенком */
+      height: 30px;
+      filter: invert(95%) sepia(15%) saturate(300%) hue-rotate(10deg);
     }
   </style>
 </head>
 <body>
-  <div class="box">
-    <marquee> эмээээ..э.э  Сайт в разработке... </marquee>
-    <h1> кхм кхм кх @sulfursafe</h1>
-    <p> мяуи.</p>
-     <div class="retro-player">
-      <div class="player-header">♫ WINAMP 2.95 // сейчас играет:</div>
-      <marquee scrollamount="3" style="margin-bottom: 6px; font-size: 12px;">
-        01. Fillfreque - unkown (128 kbps)
-      </marquee>
+
+  <div class="layout">
+    
+    <!-- Левое главное окно -->
+    <div class="box">
+      <marquee>✧˖°. Добро пожаловать в мой уголок интернета! ✧˖°.</marquee>
+      <h1>кхм кхм кх @sulfursafe</h1>
+      <p>мяу.</p>
+      <hr color="#fefae0">
+      <p><small>Made with HTML &lt;3</small></p>
+    </div>
+
+    <!-- Правый вертикальный плеер с обложкой -->
+    <div class="retro-player">
+      <div>
+        <div class="player-header">♫ WINAMP 2.95</div>
+        <img src="cover.jpg" alt="Обложка" class="album-cover">
+        <marquee scrollamount="3" style="margin-bottom: 8px; font-size: 11px;">
+          01. Fillfreque - unkown (128 kbps)
+        </marquee>
+        <div class="track-info">
+          <b>Формат:</b> M4A Stereo<br>
+          <b>Статус:</b> в эфире ★
+        </div>
+      </div>
+
       <audio controls loop>
         <source src="Fillfreque.m4a" type="audio/mp4">
       </audio>
     </div>
-    <hr color="#efe6dc">
-    <p><small>Made with HTML &lt;3</small></p>
+
   </div>
+
 </body>
 </html>
