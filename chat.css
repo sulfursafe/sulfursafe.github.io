@@ -23,7 +23,7 @@ body {
   border-bottom: 1px dashed #000000 !important;
 }
 
-/* Делаем текст и иконки внутри шапки черными, чтобы читались на бежевом */
-#top_banner *, .banner *, header *, #header * {
-  color: #000000 !important;
+/* Полностью скрываем верхнюю шапку чата */
+#top_banner, .banner, header, #header {
+  display: none !important;
 }
