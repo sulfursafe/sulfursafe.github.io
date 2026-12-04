@@ -297,15 +297,24 @@
       z-index: 5;
     }
 
-    /* Вытягиваем верхнее окно вниз */
+    /* Фиксированная высота окна вступления — от текста оно больше не вырастет */
     .intro-box {
       width: 100%;
-      min-height: 420px;               /* Было 260px — теперь окно станет заметно длиннее вниз */
+      height: 300px;                    /* Жесткая высота окна (можешь поменять на 280px или 320px) */
       border: 3px double #fefae0;
       background-color: rgba(0, 0, 0, 0.75);
-      padding: 20px 20px 180px 20px;   /* Большой отступ снизу, чтобы текст не заходил на плеер */
+      padding: 20px;
       box-sizing: border-box;
       text-align: center;
+      overflow: hidden;                 /* Не дает тексту растягивать рамку */
+    }
+
+    /* Невидимый барьер под видеоплеер, чтобы текст красиво уходил вправо от него */
+    .player-spacer {
+      float: left;
+      width: 270px;                     /* Ширина зоны видеоплеера */
+      height: 180px;                    /* Высота перекрытия */
+      margin-top: 75px;                 /* Отступ сверху, чтобы заголовок оставался по центру */
     }
 
     /* Опускаем видеоплеер в самый низ вытянутого окна */
@@ -510,8 +519,12 @@
       
       <div class="intro-box">
         <marquee>safe for a moment now, safe for eternety after</marquee>
+       <!-- Этот невидимый блок заставит нижний текст уходить вправо от видеоплеера -->
+        <div class="player-spacer"></div>
+
         <h2>[°°a_web-junk_nest°]</h2>
-        <p>a ridiculous wepspace cause im very smart and unemployed and diva</p>
+        <p>a ridiculous wepspace cause Im very smart and unemployed and diva</p>
+        <p>going down from the stairway from hevaen i could take jeans on me sorry \stealed\ mewmew</p>
       </div>
 
       <div class="video-window">
