@@ -436,13 +436,25 @@
       margin-bottom: 10px;
     }
 
-    /* Фотография внутри поста */
-    .post-photo {
-      max-width: 100%;
-      max-height: 350px;               /* Ограничиваем высоту, чтобы вертикальные фото не занимали весь экран */
+    /* Сетка для нескольких фотографий в одном посте (по 2 в ряд) */
+    .post-photos {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr); /* 2 одинаковые колонки */
+      gap: 8px;                              /* Зазор между снимками */
+      margin-top: 10px;
+    }
+
+    .post-photos img {
+      width: 100%;
+      height: 220px;                         /* Единая аккуратная высота для всех фото в сетке */
+      object-fit: cover;                     /* Обрезает края без сплющивания пропорций */
       border: 1px solid #fefae0;
       display: block;
-      margin: 10px auto 0 auto;
+      transition: transform 0.2s;
+    }
+
+    .post-photos img:hover {
+      transform: scale(1.02);
     }
   </style>
 </head>
@@ -499,10 +511,12 @@
           <div class="post-text">
             oh_my_god 
           </div>
-          <!-- Чтобы добавить фото, загрузи его в репозиторий и впиши имя ниже -->
-          <img src="nr.jpg" alt="Фото к посту" class="post-photo">
+          <div class="post-photos">
+            <a href="nr.jpg" target="_blank"><img src="nr.jpg" alt="Фото 1"></a>
+            <a href="w.jpg" target="_blank"><img src="w.jpg" alt="Фото 2"></a>
+           
+          </div>
         </div>
-
         <!-- ПРИМЕР ПОСТА №2 (только текст) -->
         <div class="blog-post">
           <div class="post-meta"> 03.12.2026 | testposdtback </div>
