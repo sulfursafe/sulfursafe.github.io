@@ -388,24 +388,53 @@
       transform: scale(1.05);                /* Легкое приближение при наведении мышки */
     }
      /* === ЛИЧНЫЙ БЛОГ С ФОТОГРАФИЯМИ (СКРУГЛЕННАЯ 3D-РАМКА) === */
-    .blog-section {
+    /* === ОБЕРТКА ДЛЯ БЛОГА И ТРУБ ПО БОКАМ === */
+    .blog-wrapper {
       width: 100%;
-      margin-bottom: 25px;
+      position: relative;
+      display: flex;
+      justify-content: center;
+      margin-bottom: 25px;             /* Отступ снизу перед чатом и Winamp */
+    }
+
+    /* Уменьшаем блог по ширине, чтобы по бокам встали трубы */
+    .blog-section {
+      width: 560px;                    /* Было 100% — сузили, чтобы трубы накрывали только края */
       background-color: rgba(0, 0, 0, 0.8);
       padding: 20px;
       box-sizing: border-box;
       text-align: left;
+      position: relative;
+      z-index: 1;                      /* Слой под трубами */
 
-      /* Скругленные углы + объемная 3D-рамка в духе 2000-х */
+      /* Твоя скругленная 3D-рамка */
       border-radius: 16px;
       border: 3px solid #fefae0;
       box-shadow: 
-        inset 3px 3px 6px rgba(254, 250, 224, 0.45),  /* Внутренний светлый блик сверху и слева */
-        inset -3px -3px 6px rgba(0, 0, 0, 0.9),       /* Внутренняя глубокая тень снизу и справа */
-        4px 5px 0px #5c584c,                          /* Объемная 3D-ступенька снаружи */
-        7px 8px 15px rgba(0, 0, 0, 0.85);             /* Мягкая тень на фон с березками */
+        inset 3px 3px 6px rgba(254, 250, 224, 0.45),
+        inset -3px -3px 6px rgba(0, 0, 0, 0.9),
+        4px 5px 0px #5c584c,
+        7px 8px 15px rgba(0, 0, 0, 0.85);
     }
 
+    /* Общие стили для труб слева и справа */
+    .side-pipe {
+      position: absolute;
+      top: -15px;                      /* Слегка тянутся вверх к вступительному окну */
+      height: calc(100% + 30px);       /* Растягиваются на всю высоту блога от верха до низа */
+      width: 130px;                    /* Примерно 1/6 от ширины страницы */
+      z-index: 10;                     /* Поднимаем трубы поверх рамки блога */
+      pointer-events: none;            /* Чтобы не мешали кликать по фото и прокрутке */
+    }
+
+    .pipe-left {
+      left: -10px;                     /* Левая труба с наездом на левый край блога */
+    }
+
+    .pipe-right {
+      right: -10px;                    /* Правая труба с наездом на правый край блога */
+      transform: scaleX(-1);           /* Зеркально отражаем правую трубу для симметрии */
+    }
     .blog-header {
       font-size: 14px;
       font-weight: bold;
@@ -508,6 +537,11 @@
       
     </div>
  <!-- ЛИЧНЫЙ БЛОГ С ФОТКАМИ -->
+     <!-- ОБЕРТКА: ТРУБЫ ПО БОКАМ + БЛОГ В ЦЕНТРЕ -->
+    <div class="blog-wrapper">
+      
+      <!-- Левая труба -->
+      <img src="p.png" alt="Трубы слева" class="side-pipe pipe-left">
     <div class="blog-section">
       <div class="blog-header">✎ updates </div>
       
@@ -534,6 +568,8 @@
         </div>
 
       </div>
+        <!-- Правая отзеркаленная труба -->
+      <img src="p2.png" alt="Трубы справа" class="side-pipe pipe-right">
     </div>
     <!-- Нижний ряд: полупрозрачный текст слева, ваш текущий плеер справа -->
     <div class="columns">
