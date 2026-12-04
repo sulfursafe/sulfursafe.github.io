@@ -387,15 +387,23 @@
     .photo-slot img:hover {
       transform: scale(1.05);                /* Легкое приближение при наведении мышки */
     }
-     /* === ЛИЧНЫЙ БЛОГ С ФОТОГРАФИЯМИ === */
+     /* === ЛИЧНЫЙ БЛОГ С ФОТОГРАФИЯМИ (СКРУГЛЕННАЯ 3D-РАМКА) === */
     .blog-section {
       width: 100%;
-      margin-bottom: 25px;             /* Отступ снизу перед колонками с чатом и плеером */
-      border: 3px double #fefae0;
-      background-color: rgba(0, 0, 0, 0.75);
+      margin-bottom: 25px;
+      background-color: rgba(0, 0, 0, 0.8);
       padding: 20px;
       box-sizing: border-box;
       text-align: left;
+
+      /* Скругленные углы + объемная 3D-рамка в духе 2000-х */
+      border-radius: 16px;
+      border: 3px solid #fefae0;
+      box-shadow: 
+        inset 3px 3px 6px rgba(254, 250, 224, 0.45),  /* Внутренний светлый блик сверху и слева */
+        inset -3px -3px 6px rgba(0, 0, 0, 0.9),       /* Внутренняя глубокая тень снизу и справа */
+        4px 5px 0px #5c584c,                          /* Объемная 3D-ступенька снаружи */
+        7px 8px 15px rgba(0, 0, 0, 0.85);             /* Мягкая тень на фон с березками */
     }
 
     .blog-header {
