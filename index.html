@@ -293,27 +293,27 @@
       width: 100%;
       position: relative;
       margin-top: 0;
-      margin-bottom: 45px;             /* Отступ снизу перед колонками с чатом и плеером */
+      margin-bottom: 60px;             /* Увеличили отступ снизу, чтобы плеер не наезжал на нижние блоки */
       z-index: 5;
     }
 
-    /* Широкое полупрозрачное окно вступления на всю ширину */
+    /* Вытягиваем верхнее окно вниз */
     .intro-box {
       width: 100%;
-      min-height: 260px;
+      min-height: 420px;               /* Было 260px — теперь окно станет заметно длиннее вниз */
       border: 3px double #fefae0;
       background-color: rgba(0, 0, 0, 0.75);
-      padding: 20px 20px 65px 20px;    /* Отступ снизу под видеоплеер */
+      padding: 20px 20px 180px 20px;   /* Большой отступ снизу, чтобы текст не заходил на плеер */
       box-sizing: border-box;
       text-align: center;
     }
 
-    /* Винтажный видеоплеер, наложенный на левый нижний угол */
+    /* Опускаем видеоплеер в самый низ вытянутого окна */
     .video-window {
       width: 270px;
       position: absolute;
-      bottom: -25px;                   /* Выступает вниз за рамку */
-      left: -10px;                     /* Слегка накладывается на левый край рамки */
+      bottom: -35px;                   /* Спускаем плеер еще ниже за нижнюю границу рамки */
+      left: -10px;
       z-index: 15;
       background-color: #1f1e1b;
       border-top: 2px solid #fefae0;
