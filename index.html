@@ -387,6 +387,63 @@
     .photo-slot img:hover {
       transform: scale(1.05);                /* Легкое приближение при наведении мышки */
     }
+     /* === ЛИЧНЫЙ БЛОГ С ФОТОГРАФИЯМИ === */
+    .blog-section {
+      width: 100%;
+      margin-bottom: 25px;             /* Отступ снизу перед колонками с чатом и плеером */
+      border: 3px double #fefae0;
+      background-color: rgba(0, 0, 0, 0.75);
+      padding: 20px;
+      box-sizing: border-box;
+      text-align: left;
+    }
+
+    .blog-header {
+      font-size: 14px;
+      font-weight: bold;
+      border-bottom: 1px dashed #fefae0;
+      padding-bottom: 6px;
+      margin-bottom: 15px;
+      color: #fefae0;
+    }
+
+    /* Прокручиваемая лента постов, чтобы блог не растягивал страницу до бесконечности */
+    .blog-feed {
+      max-height: 450px;               /* Можешь увеличить или убрать, если хочешь бесконечную ленту */
+      overflow-y: auto;
+      padding-right: 10px;
+    }
+
+    /* Оформление одного поста */
+    .blog-post {
+      border: 1px dashed #7a7462;
+      background-color: #0d0d0c;
+      padding: 15px;
+      margin-bottom: 15px;
+    }
+
+    .post-meta {
+      font-size: 11px;
+      color: #8a836d;
+      margin-bottom: 8px;
+      border-bottom: 1px solid #2b2925;
+      padding-bottom: 4px;
+    }
+
+    .post-text {
+      font-size: 13px;
+      line-height: 1.5;
+      margin-bottom: 10px;
+    }
+
+    /* Фотография внутри поста */
+    .post-photo {
+      max-width: 100%;
+      max-height: 350px;               /* Ограничиваем высоту, чтобы вертикальные фото не занимали весь экран */
+      border: 1px solid #fefae0;
+      display: block;
+      margin: 10px auto 0 auto;
+    }
   </style>
 </head>
 <body>
@@ -428,9 +485,34 @@
           <input type="range" class="vol-slider" id="vidVol" min="0" max="1" step="0.05" value="0.8" style="width: 48px;">
         </div>
       </div>
-
+      
     </div>
+ <!-- ЛИЧНЫЙ БЛОГ С ФОТКАМИ -->
+    <div class="blog-section">
+      <div class="blog-header">✎ updates </div>
+      
+      <div class="blog-feed">
+        
+        <!-- ПРИМЕР ПОСТА №1 (с фотографией) -->
+        <div class="blog-post">
+          <div class="post-meta"> 04.12.2026 | testpost </div>
+          <div class="post-text">
+            oh_my_god 
+          </div>
+          <!-- Чтобы добавить фото, загрузи его в репозиторий и впиши имя ниже -->
+          <img src="nr.jpg" alt="Фото к посту" class="post-photo">
+        </div>
 
+        <!-- ПРИМЕР ПОСТА №2 (только текст) -->
+        <div class="blog-post">
+          <div class="post-meta"> 03.12.2026 | testposdtback </div>
+          <div class="post-text">
+            that is what physics does to ppl/ Whatever but not messing w\ this holy gift from god
+          </div>
+        </div>
+
+      </div>
+    </div>
     <!-- Нижний ряд: полупрозрачный текст слева, ваш текущий плеер справа -->
     <div class="columns">
       
