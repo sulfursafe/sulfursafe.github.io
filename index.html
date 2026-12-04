@@ -340,6 +340,53 @@
       display: block;
       object-fit: cover;
     }
+    /* === НИЖНИЙ ОТСЕК С 4 ФОТОГРАФИЯМИ В РЯД === */
+    .gallery-box {
+      width: 100%;
+      margin-top: 20px;                /* Отступ от верхних колонок с чатом и плеером */
+      border: 3px double #fefae0;
+      background-color: rgba(0, 0, 0, 0.75);
+      padding: 15px;
+      box-sizing: border-box;
+      text-align: center;
+    }
+
+    .gallery-title {
+      font-size: 12px;
+      text-align: left;
+      margin-bottom: 10px;
+      border-bottom: 1px dashed #fefae0;
+      padding-bottom: 4px;
+    }
+
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr); /* Строго 4 одинаковых слота в один ряд */
+      gap: 10px;                             /* Расстояние между фотографиями */
+    }
+
+    .photo-slot {
+      border-top: 2px solid #000000;
+      border-left: 2px solid #000000;
+      border-right: 2px solid #7a7462;
+      border-bottom: 2px solid #7a7462;
+      background-color: #000000;
+      padding: 2px;
+      aspect-ratio: 1 / 1;                   /* Делает все 4 рамки ровными квадратами */
+      overflow: hidden;
+    }
+
+    .photo-slot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;                     /* Аккуратно вписывает фото без искажений */
+      display: block;
+      transition: transform 0.2s;
+    }
+
+    .photo-slot img:hover {
+      transform: scale(1.05);                /* Легкое приближение при наведении мышки */
+    }
   </style>
 </head>
 <body>
@@ -448,8 +495,20 @@
         </audio>
       </div>
     </div>
-  </div>
-   <script>
+      <!-- ВСТАВЬ ОТСЕК С 4 ФОТОГРАФИЯМИ СЮДА -->
+    <div class="gallery-box">
+      <div class="gallery-title">◈ PHOTO_ARCHIVE // 04 FILES</div>
+      <div class="photo-grid">
+        <a href="1.jpg" target="_blank" class="photo-slot"><img src="photo1.jpg" alt="Фото 1"></a>
+        <a href="2.jpg" target="_blank" class="photo-slot"><img src="photo2.jpg" alt="Фото 2"></a>
+        <a href="3.jpg" target="_blank" class="photo-slot"><img src="photo3.jpg" alt="Фото 3"></a>
+        <a href="4.jpg" target="_blank" class="photo-slot"><img src="photo4.jpg" alt="Фото 4"></a>
+      </div>
+    </div>
+
+  </div> <!-- 3. Этот тег закрывает главный контейнер layout -->
+
+  <script>
     const audio = document.getElementById("myAudio");
     const playerBox = document.getElementById("playerBox");
     const timer = document.getElementById("timer");
